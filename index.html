@@ -37,7 +37,6 @@
             overflow: hidden;
         }
 
-        /* Боковая панель */
         .sidebar {
             width: 260px;
             background-color: var(--sidebar-bg);
@@ -114,7 +113,6 @@
             gap: 8px;
         }
 
-        /* Основной контент */
         .main-content {
             flex: 1;
             display: flex;
@@ -468,7 +466,7 @@
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        model: "qwen/qwen3.8-27b", 
+                        model: "gemini-3.5-flash-lite", 
                         stream: true,
                         max_tokens: 1024,
                         messages: [
