@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jewmini</title>
-     
+    <link rel="icon" href="data:,">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,7 +45,7 @@
             flex-direction: column;
             padding: 16px 12px;
             transition: width 0.3s ease, padding 0.3s ease, opacity 0.3s ease;
-            overflow: hidden; /* Скрываем содержимое при сворачивании */
+            overflow: hidden;
             white-space: nowrap;
         }
 
@@ -119,7 +120,6 @@
             display: flex;
             flex-direction: column;
             position: relative;
-            transition: margin-left 0.3s ease;
         }
 
         .top-bar {
@@ -130,7 +130,6 @@
             height: 64px;
         }
 
-        /* Кнопка меню в шапке (появляется, когда сайдбар свернут) */
         .top-menu-btn {
             display: none;
             background: none;
@@ -178,9 +177,7 @@
             transition: all 0.2s;
         }
         .profile-btn:hover { background-color: #d1d5db; }
-        .profile-btn:active { transform: scale(0.95); }
 
-        /* Контейнер для чата */
         .chat-area {
             flex: 1;
             overflow-y: auto;
@@ -243,16 +240,13 @@
         .message.user .message-content {
             background-color: var(--input-bg);
             border-bottom-right-radius: 4px;
-            color: var(--text-main);
         }
 
         .message.bot .message-content {
-            color: var(--text-main);
             padding-left: 0;
             padding-right: 0;
         }
 
-        /* Анимация думанья */
         .typing-dots {
             display: flex;
             align-items: center;
@@ -313,10 +307,7 @@
             background: transparent;
             padding: 12px 0;
             font-size: 16px;
-            color: var(--text-main);
         }
-
-        input[type="text"]::placeholder { color: var(--text-muted); }
 
         .icon-btn {
             background: none;
@@ -332,42 +323,25 @@
         }
 
         .icon-btn:hover { background-color: var(--hover-bg); }
-        .icon-btn:active { transform: scale(0.9); }
-
-        .icon-btn svg {
-            fill: var(--text-muted);
-            width: 24px;
-            height: 24px;
-        }
+        .icon-btn svg { fill: var(--text-muted); width: 24px; height: 24px; }
 
         .send-btn {
             background-color: var(--brand-blue);
             color: white;
         }
 
-        .send-btn:hover {
-            background-color: #112543;
-            box-shadow: 0 2px 8px rgba(26, 54, 93, 0.4);
-        }
-
+        .send-btn:hover { background-color: #112543; }
         .send-btn svg { fill: white; width: 20px; height: 20px; }
 
-        .send-btn:disabled {
-            background-color: #d1d5db;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
+        .send-btn:disabled { background-color: #d1d5db; cursor: not-allowed; }
 
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
 
         @media (max-width: 768px) {
             .greeting h1 { font-size: 40px; }
             .message-content { max-width: 90%; }
-            .input-pill { border-radius: 24px; }
             .sidebar { position: absolute; height: 100%; z-index: 10; }
         }
     </style>
@@ -441,22 +415,14 @@
         const userInput = document.getElementById('userInput');
         const sendBtn = document.getElementById('sendBtn');
         
-        // Элементы управления сайдбаром
         const sidebar = document.getElementById('sidebar');
         const closeSidebarBtn = document.getElementById('closeSidebarBtn');
         const openSidebarBtn = document.getElementById('openSidebarBtn');
         const newChatBtn = document.getElementById('newChatBtn');
 
-        // Логика сворачивания
-        closeSidebarBtn.addEventListener('click', () => {
-            sidebar.classList.add('collapsed');
-        });
+        closeSidebarBtn.addEventListener('click', () => sidebar.classList.add('collapsed'));
+        openSidebarBtn.addEventListener('click', () => sidebar.classList.remove('collapsed'));
 
-        openSidebarBtn.addEventListener('click', () => {
-            sidebar.classList.remove('collapsed');
-        });
-
-        // Логика нового чата
         newChatBtn.addEventListener('click', () => {
             messageContainer.innerHTML = '';
             messageContainer.style.display = 'none';
@@ -498,14 +464,13 @@
             let isFirstChunk = true;
 
             try {
-                // ВАЖНО: Ссылка теперь на api.jewmini.cv
                 const response = await fetch("https://api.jewmini.cv", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        model: "glm-5.3-flash-free", 
+                        model: "qwen/qwen3.8-27b", 
                         stream: true,
-                        max_tokens: 1024,  
+                        max_tokens: 1024,
                         messages: [
                             { role: "system", content: SYSTEM_PROMPT },
                             { role: "user", content: text }
