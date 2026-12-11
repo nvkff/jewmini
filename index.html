@@ -505,6 +505,7 @@
                     body: JSON.stringify({
                         model: "glm-5.3-flash-free", 
                         stream: true,
+                        max_tokens: 1024,  
                         messages: [
                             { role: "system", content: SYSTEM_PROMPT },
                             { role: "user", content: text }
